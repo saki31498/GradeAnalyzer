@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="GradeAnalyzer" default="jar" basedir=".">
+  <property file="nbproject/project.properties"/>
+  <target name="compile">
+    <mkdir dir="build/classes"/>
+    <javac srcdir="src" destdir="build/classes" release="11" encoding="UTF-8" includeantruntime="false"/>
+  </target>
+  <target name="run" depends="compile">
+    <java classname="GradeAnalyzer" classpath="build/classes" fork="true" failonerror="true" dir=".">
+      <jvmarg value="-Dfile.encoding=UTF-8"/>
+    </java>
+  </target>
+  <target name="jar" depends="compile">
+    <mkdir dir="dist"/>
+    <jar destfile="dist/GradeAnalyzer.jar" basedir="build/classes">
+      <manifest><attribute name="Main-Class" value="GradeAnalyzer"/></manifest>
+    </jar>
+  </target>
+  <target name="test" depends="compile">
+    <mkdir dir="build/test"/>
+    <javac srcdir="test" destdir="build/test" classpath="build/classes" release="11" encoding="UTF-8" includeantruntime="false"/>
+    <java classname="GradeTest" classpath="build/classes:build/test" fork="true" failonerror="true"/>
+  </target>
+  <target name="clean"><delete dir="build"/><delete dir="dist"/></target>
+</project>
